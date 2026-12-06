@@ -91,7 +91,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   // 2 SEC INITIAL GRADIENT + 4 SEC ANIMATION
   Future<void> _startSplashSequence() async {
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 1));
 
     if (!mounted) return;
 
@@ -104,7 +104,7 @@ class _SplashScreenState extends State<SplashScreen>
 
   // 2 SEC GRADIENT HOLD AFTER ANIMATION
   Future<void> _navigateToLogin() async {
-    await Future.delayed(const Duration(seconds: 2));
+    await Future.delayed(const Duration(seconds: 1));
 
     if (!mounted) return;
 
@@ -170,8 +170,8 @@ class _SplashScreenState extends State<SplashScreen>
                                         height: logoSize,
                                         decoration: BoxDecoration(
                                           border: Border.all(
-                                            color: const Color(0xFF8AB4D8),
-                                            width: 7,
+                                            color: const Color(0xFFAFD8FF),
+                                            width: 15,
                                           ),
                                           boxShadow: [
                                             BoxShadow(
@@ -179,7 +179,7 @@ class _SplashScreenState extends State<SplashScreen>
                                                 0xFF8AB4D8,
                                               ).withValues(alpha: 0.35),
                                               blurRadius: 18,
-                                              spreadRadius: 3,
+                                              spreadRadius: 5,
                                             ),
                                           ],
                                         ),
@@ -201,7 +201,7 @@ class _SplashScreenState extends State<SplashScreen>
 
                       // TAGLINE ANIMATION
                       Positioned(
-                        bottom: screenHeight * 0.055,
+                        bottom: screenHeight * 0.1,
                         child: Opacity(
                           opacity:
                               _taglineOpacity.value * _contentOpacity.value,
@@ -213,18 +213,18 @@ class _SplashScreenState extends State<SplashScreen>
                                   'We understand',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 26,
-                                    fontWeight: FontWeight.w500,
-                                    height: 1.2,
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.w800,
+                                    height: 1.5,
                                   ),
                                 ),
                                 Text(
                                   'your work',
                                   style: TextStyle(
                                     color: Colors.white,
-                                    fontSize: 26,
-                                    fontWeight: FontWeight.w500,
-                                    height: 1.2,
+                                    fontSize: 34,
+                                    fontWeight: FontWeight.w800,
+                                    height: 1.5,
                                   ),
                                 ),
                               ],
