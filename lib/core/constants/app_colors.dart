@@ -7,6 +7,15 @@ class AppColors {
   // Splash gradient (placeholder — bata do to final karunga)
   static const Color splashTop = Color(0xff032652);
   static const Color splashBottom = Color(0xff013f81);
+  static const LinearGradient splashGradient = LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      splashTop,
+      splashBottom,
+    ],
+  );
+
 
   static const Color background = Color(0xFFF5F6FA);
   static const Color textDark = Color(0xFF212121);

@@ -324,7 +324,7 @@ class WavePainter extends CustomPainter {
 
     final paint = Paint()
       ..shader = const LinearGradient(
-        colors: [Colors.red, Colors.purple, Colors.blue],
+        colors: [Colors.red, Colors.purple, Colors.black],
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
