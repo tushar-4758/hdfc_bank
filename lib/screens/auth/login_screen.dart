@@ -1,13 +1,51 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
-class LoginScreen extends StatelessWidget {
+class CustomerAccount {
+  final String name;
+  final String id;
+
+  const CustomerAccount({
+    required this.name,
+    required this.id,
+  });
+}
+
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
-  static const Color blue = Color(0xFF2146CC);
-  static const Color purple = Color(0xFF7955E8);
-  static const Color textColor = Color(0xFF151A2B);
-  static const Color background = Color(0xFFF3F3FC);
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final List<CustomerAccount> accounts = [
+    const CustomerAccount(name: '', id: '7904'),
+    const CustomerAccount(name: 'YOGESH SHARMA', id: '8675'),
+  ];
+
+  int selectedIndex = 0;
+
+  CustomerAccount get selectedAccount => accounts[selectedIndex];
+
+  Future<void> openCustomerSelection() async {
+    final result = await Navigator.push<int>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SwitchCustomerIdScreen(
+          accounts: accounts,
+          selectedIndex: selectedIndex,
+        ),
+      ),
+    );
+
+    if (result != null && mounted) {
+      setState(() {
+        selectedIndex = result;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,260 +53,279 @@ class LoginScreen extends StatelessWidget {
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
-        systemNavigationBarColor: background,
-        systemNavigationBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.black,
+        systemNavigationBarIconBrightness: Brightness.light,
       ),
       child: Scaffold(
-        backgroundColor: Colors.white,
         body: SafeArea(
-          child: Column(
-            children: [
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, constraints) {
-                    return Stack(
-                      children: [
-                        // Background decoration
-                        Positioned(
-                          top: -40,
-                          right: -100,
-                          child: Container(
-                            height: 330,
-                            width: 300,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(150),
-                              gradient: LinearGradient(
-                                colors: [
-                                  Color(0xFFEDEDF9),
-                                  Colors.white.withOpacity(0.1),
-                                ],
-                                begin: Alignment.topRight,
-                                end: Alignment.bottomLeft,
-                              ),
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final width = constraints.maxWidth;
+              final height = constraints.maxHeight;
+
+              return Stack(
+                clipBehavior: Clip.hardEdge,
+                children: [
+
+                  // BACKGROUND
+                  Positioned.fill(
+                    child: Image.asset(
+                      'assets/images/login_bg.png',
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+
+                  // HDFC LOGO
+                  Positioned(
+                    top: height * 0.035,
+                    left: width * 0.055,
+                    child: SvgPicture.asset(
+                      'assets/images/hdfc_bank_logo.svg',
+                      width: width * 0.29,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+
+                  // HELLO
+                  Positioned(
+                    top: height * 0.155,
+                    left: width * 0.065,
+                    child: const Text(
+                      'Hello,',
+                      style: TextStyle(
+                        fontFamily: 'Archivo',
+                        fontSize: 23,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF101828),
+                      ),
+                    ),
+                  ),
+
+                  // NOTIFICATION BELL
+                  Positioned(
+                    top: height * 0.163,
+                    right: width * 0.075,
+                    child: Image.asset(
+                      'assets/images/bell.png',
+                      width: 43,
+                      height: 43,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+
+                  // CUSTOMER ID
+                  Positioned(
+                    top: height * 0.245,
+                    left: width * 0.065,
+                    child: GestureDetector(
+                      onTap: openCustomerSelection,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            'Cust ID *****${selectedAccount.id}',
+                            style: const TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFF344054),
                             ),
                           ),
-                        ),
-
-                        // Main content
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 23),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: 48),
-
-                              // Temporary HDFC logo
-                              Row(
-                                children: [
-                                  Container(
-                                    height: 27,
-                                    width: 27,
-                                    decoration: BoxDecoration(
-                                      border: Border.all(
-                                        color: Colors.red,
-                                        width: 5,
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Container(
-                                        height: 11,
-                                        width: 11,
-                                        color: blue,
-                                      ),
-                                    ),
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 3,
-                                    ),
-                                    color: const Color(0xFF07518D),
-                                    child: const Text(
-                                      'HDFC BANK',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 19,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-
-                              const SizedBox(height: 62),
-
-                              // Greeting
-                              const Text(
-                                'Hello,',
-                                style: TextStyle(
-                                  fontSize: 27,
-                                  fontWeight: FontWeight.w700,
-                                  color: textColor,
-                                ),
-                              ),
-
-                              const Text(
-                                'Deepak Shinde',
-                                style: TextStyle(
-                                  fontSize: 27,
-                                  fontWeight: FontWeight.w700,
-                                  color: textColor,
-                                ),
-                              ),
-
-                              const SizedBox(height: 12),
-
-                              // Customer ID
-                              Row(
-                                children: [
-                                  const Text(
-                                    'Cust ID •••• 4568',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      color: textColor,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 12),
-                                  const Icon(
-                                    Icons.keyboard_arrow_down,
-                                    size: 23,
-                                  ),
-                                ],
-                              ),
-
-                              const Spacer(),
-
-                              // Scan & Pay
-                              Center(
-                                child: Container(
-                                  height: 145,
-                                  width: 145,
-                                  decoration: const BoxDecoration(
-                                    color: Color(0xFFF0F0FC),
-                                    shape: BoxShape.circle,
-                                  ),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      const Icon(
-                                        Icons.qr_code_scanner_rounded,
-                                        size: 55,
-                                        color: purple,
-                                      ),
-                                      const SizedBox(height: 7),
-                                      const Text(
-                                        'Scan & Pay',
-                                        style: TextStyle(
-                                          fontSize: 15,
-                                          color: textColor,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-
-                              // Curved wave
-                              SizedBox(
-                                height: 55,
-                                width: double.infinity,
-                                child: CustomPaint(painter: WavePainter()),
-                              ),
-
-                              const Spacer(),
-
-                              // Fingerprint button
-                              SizedBox(
-                                height: 59,
-                                width: double.infinity,
-                                child: ElevatedButton(
-                                  onPressed: () {},
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: blue,
-                                    foregroundColor: Colors.white,
-                                    elevation: 0,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(14),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: const [
-                                      Text(
-                                        'Login using Fingerprint',
-                                        style: TextStyle(
-                                          fontSize: 18,
-                                          fontWeight: FontWeight.w400,
-                                        ),
-                                      ),
-                                      SizedBox(width: 12),
-                                      Icon(Icons.fingerprint, size: 35),
-                                    ],
-                                  ),
-                                ),
-                              ),
-
-                              const SizedBox(height: 20),
-
-                              // Login options
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: const [
-                                  Text(
-                                    'Or, login with mPIN',
-                                    style: TextStyle(fontSize: 16, color: blue),
-                                  ),
-                                  Text(
-                                    'Forgot mPIN?',
-                                    style: TextStyle(fontSize: 16, color: blue),
-                                  ),
-                                ],
-                              ),
-
-                              const Spacer(),
-                            ],
+                          const SizedBox(width: 6),
+                          const Icon(
+                            Icons.keyboard_arrow_down,
+                            size: 19,
+                            color: Color(0xFF344054),
                           ),
-                        ),
+                        ],
+                      ),
+                    ),
+                  ),
 
-                        // Bottom background
-                        Positioned(
-                          bottom: 0,
-                          left: 0,
-                          right: 0,
-                          child: Container(
-                            height: 75,
-                            decoration: const BoxDecoration(
-                              color: background,
-                              border: Border(
-                                top: BorderSide(color: Color(0xFFECECF5)),
+                  // CURVE BELOW QR
+                  Positioned(
+                    top: height * 0.485,
+                    left: 0,
+                    right: 0,
+                    child: Image.asset(
+                      'assets/images/below_qr.png',
+                      width: width,
+                      fit: BoxFit.fitWidth,
+                      alignment: Alignment.topCenter,
+                    ),
+                  ),
+
+                  // QR CIRCLE
+                  Positioned(
+                    top: height * 0.375,
+                    left: 0,
+                    right: 0,
+                    child: Center(
+                      child: Container(
+                        width: width * 0.35,
+                        height: width * 0.35,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFEFF0FF)
+                              .withOpacity(0.70),
+                          shape: BoxShape.circle,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomPaint(
+                              size: const Size(48, 48),
+                              painter: QRIconPainter(),
+                            ),
+                            const SizedBox(height: 9),
+                            const Text(
+                              'Scan QR',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: Color(0xFF344054),
                               ),
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: const [
-                                BottomOption(
-                                  icon: Icons.calendar_month_outlined,
-                                  label: 'Maintenance',
-                                ),
-                                BottomOption(
-                                  icon: Icons.chat_bubble_outline,
-                                  label: 'Reach us',
-                                ),
-                                BottomOption(
-                                  icon: Icons.scatter_plot_outlined,
-                                  label: 'More',
-                                ),
-                              ],
-                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // FINGERPRINT BUTTON
+                  Positioned(
+                    top: height * 0.715,
+                    left: width * 0.055,
+                    right: width * 0.055,
+                    child: SizedBox(
+                      height: 48,
+                      child: ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF123FE5),
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          padding: EdgeInsets.zero,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ],
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: const [
+                            Text(
+                              'Login with Fingerprint',
+                              style: TextStyle(
+                                fontFamily: 'Inter',
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            SizedBox(width: 12),
+                            Icon(
+                              Icons.fingerprint,
+                              size: 25,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // LOGIN WITH MPIN
+                  Positioned(
+                    top: height * 0.785,
+                    left: width * 0.055,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: const Text(
+                        'Or, login with mPIN',
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF344054),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // FORGOT MPIN
+                  Positioned(
+                    top: height * 0.785,
+                    right: width * 0.055,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: const Text(
+                        'Forgot mPIN?',
+                        style: TextStyle(
+                          fontFamily: 'Inter',
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF344054),
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  // REACH US
+                  Positioned(
+                    bottom: height * 0.018,
+                    left: width * 0.055,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: Row(
+                        children: const [
+                          Icon(
+                            Icons.chat_bubble_outline,
+                            size: 17,
+                            color: Color(0xFF697386),
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            'Reach Us',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFF344054),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+
+                  // MORE
+                  Positioned(
+                    bottom: height * 0.018,
+                    right: width * 0.055,
+                    child: GestureDetector(
+                      onTap: () {},
+                      child: Row(
+                        children: const [
+                          Icon(
+                            Icons.apps,
+                            size: 17,
+                            color: Color(0xFF697386),
+                          ),
+                          SizedBox(width: 8),
+                          Text(
+                            'More',
+                            style: TextStyle(
+                              fontFamily: 'Inter',
+                              fontSize: 13,
+                              fontWeight: FontWeight.w400,
+                              color: Color(0xFF344054),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -276,62 +333,282 @@ class LoginScreen extends StatelessWidget {
   }
 }
 
-class BottomOption extends StatelessWidget {
-  final IconData icon;
-  final String label;
 
-  const BottomOption({super.key, required this.icon, required this.label});
+// ==============================================
+// CUSTOM QR ICON
+// ==============================================
+
+class QRIconPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final double s = size.width;
+
+    final paint = Paint()
+      ..color = const Color(0xFF211A91)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+
+    final double corner = s * 0.5;
+
+    // TOP LEFT
+    canvas.drawLine(
+      const Offset(2, 2),
+      Offset(corner, 2),
+      paint,
+    );
+
+    canvas.drawLine(
+      const Offset(2, 2),
+      Offset(2, corner),
+      paint,
+    );
+
+    // TOP RIGHT
+    canvas.drawLine(
+      Offset(s - corner, 2),
+      Offset(s - 2, 2),
+      paint,
+    );
+
+    canvas.drawLine(
+      Offset(s - 2, 2),
+      Offset(s - 2, corner),
+      paint,
+    );
+
+    // BOTTOM LEFT
+    canvas.drawLine(
+      Offset(2, s - corner),
+      Offset(2, s - 2),
+      paint,
+    );
+
+    canvas.drawLine(
+      Offset(2, s - 2),
+      Offset(corner, s - 2),
+      paint,
+    );
+
+    // BOTTOM RIGHT
+    canvas.drawLine(
+      Offset(s - corner, s - 2),
+      Offset(s - 2, s - 2),
+      paint,
+    );
+
+    canvas.drawLine(
+      Offset(s - 2, s - 2),
+      Offset(s - 2, s - corner),
+      paint,
+    );
+
+    // CENTER SCANNER
+    final centerPaint = Paint()
+      ..color = const Color(0xFF7664DB)
+      ..style = PaintingStyle.fill;
+
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(s / 2, s / 2),
+          width: s * 0.43,
+          height: s * 0.60,
+        ),
+        const Radius.circular(3),
+      ),
+      centerPaint,
+    );
+
+    // HORIZONTAL LINE
+    final linePaint = Paint()
+      ..color = const Color(0xFF211A91)
+      ..strokeWidth = 6;
+
+    canvas.drawLine(
+      Offset(2, s / 2),
+      Offset(s - 2, s / 2),
+      linePaint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant QRIconPainter oldDelegate) => false;
+}
+
+
+// ==============================================
+// SWITCH CUSTOMER ID SCREEN
+// ==============================================
+
+class SwitchCustomerIdScreen extends StatefulWidget {
+  final List<CustomerAccount> accounts;
+  final int selectedIndex;
+
+  const SwitchCustomerIdScreen({
+    super.key,
+    required this.accounts,
+    required this.selectedIndex,
+  });
+
+  @override
+  State<SwitchCustomerIdScreen> createState() =>
+      _SwitchCustomerIdScreenState();
+}
+
+class _SwitchCustomerIdScreenState
+    extends State<SwitchCustomerIdScreen> {
+  late int selected;
+
+  @override
+  void initState() {
+    super.initState();
+    selected = widget.selectedIndex;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Icon(icon, size: 21, color: const Color(0xFF151A2B)),
-        const SizedBox(width: 8),
-        Text(
-          label,
-          style: const TextStyle(fontSize: 14, color: Color(0xFF151A2B)),
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FF),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF080B62),
+        foregroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => Navigator.pop(context),
         ),
-      ],
+        title: const Text(
+          'Switch Customer ID',
+          style: TextStyle(
+            fontFamily: 'Inter',
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {},
+            child: const Text(
+              '+ New',
+              style: TextStyle(
+                fontFamily: 'Inter',
+                color: Colors.blue,
+                fontSize: 13,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              padding: const EdgeInsets.only(top: 10),
+              itemCount: widget.accounts.length,
+              itemBuilder: (context, index) {
+                final account = widget.accounts[index];
+
+                return InkWell(
+                  onTap: () {
+                    setState(() {
+                      selected = index;
+                    });
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 12,
+                    ),
+                    child: Row(
+                      children: [
+                        Radio<int>(
+                          value: index,
+                          groupValue: selected,
+                          activeColor: const Color(0xFF0754A5),
+                          onChanged: (value) {
+                            if (value != null) {
+                              setState(() {
+                                selected = value;
+                              });
+                            }
+                          },
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (account.name.isNotEmpty) ...[
+                                Text(
+                                  account.name,
+                                  style: const TextStyle(
+                                    fontFamily: 'Inter',
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w400,
+                                    color: Color(0xFF344054),
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                              ],
+                              Text(
+                                '*****${account.id}',
+                                style: const TextStyle(
+                                  fontFamily: 'Inter',
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  color: Color(0xFF667085),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.delete_outline,
+                            color: Color(0xFFB6A0AD),
+                            size: 19,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(22, 12, 22, 25),
+            child: SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context, selected);
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF1746E8),
+                  foregroundColor: Colors.white,
+                  elevation: 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(9),
+                  ),
+                ),
+                child: const Text(
+                  'Confirm',
+                  style: TextStyle(
+                    fontFamily: 'Inter',
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
-}
-
-class WavePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path();
-
-    path.moveTo(0, 0);
-
-    path.cubicTo(
-      size.width * 0.25,
-      0,
-      size.width * 0.32,
-      size.height,
-      size.width * 0.50,
-      size.height,
-    );
-
-    path.cubicTo(
-      size.width * 0.68,
-      size.height,
-      size.width * 0.75,
-      0,
-      size.width,
-      0,
-    );
-
-    final paint = Paint()
-      ..shader = const LinearGradient(
-        colors: [Colors.red, Colors.purple, Colors.black],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5;
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

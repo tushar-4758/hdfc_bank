@@ -170,16 +170,16 @@ class _SplashScreenState extends State<SplashScreen>
                                         height: logoSize,
                                         decoration: BoxDecoration(
                                           border: Border.all(
-                                            color: const Color(0xFFAFD8FF),
+                                            color: const Color(0xFFBCDEFF),
                                             width: 15,
                                           ),
                                           boxShadow: [
                                             BoxShadow(
                                               color: const Color(
-                                                0xFF8AB4D8,
+                                                0xFFBCDEFF,
                                               ).withValues(alpha: 0.35),
                                               blurRadius: 18,
-                                              spreadRadius: 5,
+                                              spreadRadius: 7,
                                             ),
                                           ],
                                         ),
@@ -214,7 +214,7 @@ class _SplashScreenState extends State<SplashScreen>
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 34,
-                                    fontWeight: FontWeight.w800,
+                                    fontWeight: FontWeight.w600,
                                     height: 1.5,
                                   ),
                                 ),
@@ -223,8 +223,8 @@ class _SplashScreenState extends State<SplashScreen>
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 34,
-                                    fontWeight: FontWeight.w800,
-                                    height: 1.5,
+                                    fontWeight: FontWeight.w600,
+                                    height: 0.75,
                                   ),
                                 ),
                               ],

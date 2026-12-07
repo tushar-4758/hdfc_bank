@@ -7,6 +7,9 @@ class AppTheme {
 
     brightness: Brightness.light,
 
+    // GLOBAL FONT
+    fontFamily: 'Inter',
+
     primaryColor: AppColors.primary,
 
     scaffoldBackgroundColor: Colors.white,
@@ -32,24 +35,36 @@ class AppTheme {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(8),
         ),
+        textStyle: const TextStyle(
+          fontFamily: 'Inter',
+          fontWeight: FontWeight.w600,
+        ),
       ),
     ),
 
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: Colors.white,
+
       contentPadding: const EdgeInsets.symmetric(
         horizontal: 16,
         vertical: 14,
       ),
+
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
+        borderSide: const BorderSide(
+          color: Color(0xFFD0D0D0),
+        ),
       ),
+
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
-        borderSide: const BorderSide(color: Color(0xFFD0D0D0)),
+        borderSide: const BorderSide(
+          color: Color(0xFFD0D0D0),
+        ),
       ),
+
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(8),
         borderSide: BorderSide(
@@ -64,12 +79,21 @@ class AppTheme {
         fontSize: 24,
         fontWeight: FontWeight.bold,
       ),
+
       titleLarge: TextStyle(
         fontSize: 20,
         fontWeight: FontWeight.w600,
       ),
-      bodyLarge: TextStyle(fontSize: 16),
-      bodyMedium: TextStyle(fontSize: 14),
+
+      bodyLarge: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w400,
+      ),
+
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
+      ),
     ),
   );
 }
